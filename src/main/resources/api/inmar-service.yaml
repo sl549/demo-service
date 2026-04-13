@@ -1,0 +1,903 @@
+openapi: 3.0.3
+info:
+  title: Meta-Data API
+  description: |
+    A REST API for managing hierarchical meta-data consisting of Locations,
+    Departments, Categories, and Subcategories.
+
+    **Hierarchy:**
+    `Location → Department → Category → Subcategory`
+  version: 1.0.0
+tags:
+  - name: Locations
+    description: Operations on Location resources
+  - name: Departments
+    description: Operations on Department resources (scoped to a Location)
+  - name: Categories
+    description: Operations on Category resources (scoped to a Department)
+  - name: Subcategories
+    description: Operations on Subcategory resources (scoped to a Category)
+paths:
+  /api/v1/location:
+    get:
+      tags: [ Locations ]
+      summary: List all locations
+      operationId: listLocations
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: A paginated list of locations
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Location'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags: [ Locations ]
+      summary: Create a new location
+      operationId: createLocation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Location'
+      responses:
+        '201':
+          description: Location created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Location'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/location/{location_id}:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+
+    get:
+      tags: [ Locations ]
+      summary: Get a location by ID
+      operationId: getLocation
+      responses:
+        '200':
+          description: The requested location
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Location'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags: [ Locations ]
+      summary: Replace a location (full update)
+      operationId: updateLocation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Location'
+      responses:
+        '200':
+          description: Location updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Location'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags: [ Locations ]
+      summary: Delete a location
+      operationId: deleteLocation
+      responses:
+        '204':
+          description: Location deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Cannot delete — location has dependent departments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # DEPARTMENT  (child of Location)
+  # ─────────────────────────────────────────────────────────────────────────────
+  /api/v1/location/{location_id}/department:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+
+    get:
+      tags: [ Departments ]
+      summary: List all departments in a location
+      operationId: listDepartments
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: A paginated list of departments
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Department'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags: [ Departments ]
+      summary: Create a department in a location
+      operationId: createDepartment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+      responses:
+        '201':
+          description: Department created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/location/{location_id}/department/{department_id}:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+
+    get:
+      tags: [ Departments ]
+      summary: Get a specific department
+      operationId: getDepartment
+      responses:
+        '200':
+          description: The requested department
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags: [ Departments ]
+      summary: Replace a department (full update)
+      operationId: updateDepartment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+      responses:
+        '200':
+          description: Department updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags: [ Departments ]
+      summary: Delete a department
+      operationId: deleteDepartment
+      responses:
+        '204':
+          description: Department deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Cannot delete — department has dependent categories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # CATEGORY  (child of Department)
+  # ─────────────────────────────────────────────────────────────────────────────
+  /api/v1/location/{location_id}/department/{department_id}/category:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+
+    get:
+      tags: [ Categories ]
+      summary: List all categories in a department
+      operationId: listCategories
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: A paginated list of categories
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Category'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags: [ Categories ]
+      summary: Create a category in a department
+      operationId: createCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Category'
+      responses:
+        '201':
+          description: Category created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/location/{location_id}/department/{department_id}/category/{category_id}:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+      - $ref: '#/components/parameters/CategoryId'
+
+    get:
+      tags: [ Categories ]
+      summary: Get a specific category
+      operationId: getCategory
+      responses:
+        '200':
+          description: The requested category
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags: [ Categories ]
+      summary: Replace a category (full update)
+      operationId: updateCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Category'
+      responses:
+        '200':
+          description: Category updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags: [ Categories ]
+      summary: Delete a category
+      operationId: deleteCategory
+      responses:
+        '204':
+          description: Category deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Cannot delete — category has dependent subcategories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # SUBCATEGORY  (child of Category)
+  # ─────────────────────────────────────────────────────────────────────────────
+  /api/v1/location/{location_id}/department/{department_id}/category/{category_id}/subcategory:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+      - $ref: '#/components/parameters/CategoryId'
+
+    get:
+      tags: [ Subcategories ]
+      summary: List all subcategories in a category
+      operationId: listSubcategories
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: A paginated list of subcategories
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Subcategory'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags: [ Subcategories ]
+      summary: Create a subcategory in a category
+      operationId: createSubcategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subcategory'
+      responses:
+        '201':
+          description: Subcategory created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subcategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/location/{location_id}/department/{department_id}/category/{category_id}/subcategory/{subcategory_id}:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/SubcategoryId'
+
+    get:
+      tags: [ Subcategories ]
+      summary: Get a specific subcategory
+      operationId: getSubcategory
+      responses:
+        '200':
+          description: The requested subcategory
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subcategory'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags: [ Subcategories ]
+      summary: Replace a subcategory (full update)
+      operationId: updateSubcategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subcategory'
+      responses:
+        '200':
+          description: Subcategory updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subcategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags: [ Subcategories ]
+      summary: Delete a subcategory
+      operationId: deleteSubcategory
+      responses:
+        '204':
+          description: Subcategory deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/v1/{subcategory_id}/sku:
+    get:
+      tags: [ SKU ]
+      summary: List all subcategories in a category
+      operationId: listSkuUsingSubCategory
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/SubcategoryId'
+
+      responses:
+        '200':
+          description: A paginated list of subcategories
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SkuMetaData'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/location/{location_id}/department/{department_id}/category/{category_id}/subcategory/{subcategory_id}/sku:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/SubcategoryId'
+    get:
+      tags: [ SKU ]
+      summary: List all sku using multiple fields in a category
+      operationId: listSkuUsingSubCategoryUsingMetaData
+
+      responses:
+        '200':
+          description: A paginated list of subcategories
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SkuMetaData'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  #Details
+  /api/v1/{subcategory_id}/sku/details:
+    get:
+      tags: [ SKU ]
+      summary: List all subcategories in a category
+      operationId: listSkuUsingSubCategoryDetails
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/SubcategoryId'
+
+      responses:
+        '200':
+          description: A paginated list of subcategories
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SkuDetails'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/location/{location_id}/department/{department_id}/category/{category_id}/subcategory/{subcategory_id}/sku/details:
+    parameters:
+      - $ref: '#/components/parameters/LocationId'
+      - $ref: '#/components/parameters/DepartmentId'
+      - $ref: '#/components/parameters/CategoryId'
+      - $ref: '#/components/parameters/SubcategoryId'
+    get:
+      tags: [ SKU ]
+      summary: List all sku using multiple fields in a category
+      operationId: listSkuUsingSubCategoryUsingMetaDataDetails
+
+      responses:
+        '200':
+          description: A paginated list of subcategories
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PaginatedResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SkuDetails'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  parameters:
+    LocationId:
+      name: location_id
+      in: path
+      required: true
+      description: Unique identifier of the Location
+      schema:
+        type: string
+        example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+    DepartmentId:
+      name: department_id
+      in: path
+      required: true
+      description: Unique identifier of the Department
+      schema:
+        type: string
+
+        example: "7bc92e14-1234-4321-abcd-9f0e1d2c3b4a"
+    CategoryId:
+      name: category_id
+      in: path
+      required: true
+      description: Unique identifier of the Category
+      schema:
+        type: string
+
+        example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    SubcategoryId:
+      name: subcategory_id
+      in: path
+      required: true
+      description: Unique identifier of the Subcategory
+      schema:
+        type: string
+
+        example: "d4e5f6a7-b8c9-0123-def0-123456789abc"
+    PageParam:
+      name: page
+      in: query
+      required: false
+      description: Page number (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+        example: 1
+    LimitParam:
+      name: limit
+      in: query
+      required: false
+      description: Number of results per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+        example: 20
+  schemas:
+    BaseMetaData:
+      type: object
+      properties:
+        id:
+          type: string
+
+          readOnly: true
+          description: Unique identifier (server-generated)
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        createdDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Timestamp when the resource was created
+          example: "2026-01-15T09:30:00Z"
+        updatedDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Timestamp when the resource was last updated
+          example: "2026-04-10T14:22:00Z"
+    Location:
+      allOf:
+        - type: object
+          required: [ name ]
+          properties:
+            code:
+              type: string
+              maxLength: 50
+              description: Short unique code for the location
+              example: "NC-01"
+            description:
+              type: string
+              maxLength: 1000
+              description: Optional description of the location
+              example: "Main north campus facility"
+        - $ref: '#/components/schemas/BaseMetaData'
+    Department:
+      allOf:
+        - $ref: '#/components/schemas/BaseMetaData'
+        - type: object
+          required: [ name, location_id ]
+          properties:
+            code:
+              type: string
+              maxLength: 50
+              description: Short unique code for the location
+              example: "NC-01"
+            description:
+              type: string
+              maxLength: 1000
+              description: Optional description of the location
+              example: "Main north campus facility"
+            location:
+              allOf:
+                - $ref: '#/components/schemas/Location'
+        - $ref: '#/components/schemas/BaseMetaData'
+    # ── Category ──
+    Category:
+      allOf:
+        - $ref: '#/components/schemas/BaseMetaData'
+        - type: object
+          required: [ name, department_id ]
+          properties:
+            code:
+              type: string
+              maxLength: 50
+              description: Short unique code for the location
+              example: "NC-01"
+            description:
+              type: string
+              maxLength: 1000
+              description: Optional description of the location
+              example: "Main north campus facility"
+        - $ref: '#/components/schemas/BaseMetaData'
+
+    # ── Subcategory ──
+    Subcategory:
+      allOf:
+        - type: object
+          required: [ name, category_id ]
+          properties:
+            code:
+              type: string
+              maxLength: 50
+              description: Short unique code for the location
+              example: "NC-01"
+            description:
+              type: string
+              maxLength: 1000
+              description: Optional description of the location
+              example: "Main north campus facility"
+        - $ref: '#/components/schemas/BaseMetaData'
+
+    # ── SKU ──
+    SkuMetaData:
+      type: object
+      properties:
+        sku:
+          type: integer
+          format: int64
+        name:
+          type: string
+        location:
+          type: string
+        department:
+          type: string
+        category:
+          type: string
+        subCategory:
+          type: string
+    SkuDetails:
+      type: object
+      properties:
+        sku:
+          type: integer
+          format: int64
+        name:
+          type: string
+        location:
+          $ref: "#/components/schemas/Location"
+        department:
+          $ref: "#/components/schemas/Department"
+        category:
+          $ref: "#/components/schemas/Category"
+        subCategory:
+          $ref: '#/components/schemas/Subcategory'
+
+    PaginatedResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of records across all pages
+          example: 42
+        page:
+          type: integer
+          description: Current page number
+          example: 1
+        limit:
+          type: integer
+          description: Number of records per page
+          example: 20
+        total_pages:
+          type: integer
+          description: Total number of pages
+          example: 3
+        data:
+          type: array
+          items: { }
+
+    ErrorResponse:
+      type: object
+      required: [ code, message ]
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code
+          example: "RESOURCE_NOT_FOUND"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "The requested resource was not found"
+        details:
+          type: array
+          description: Additional error details (e.g. validation errors)
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: "name"
+              issue:
+                type: string
+                example: "must not be blank"
+        request_id:
+          type: string
+          description: Unique request identifier for tracing
+          example: "req_abc123xyz"
+
+  # ── Responses ────────────────────────────────────────────────────────────────
+  responses:
+    BadRequest:
+      description: Invalid request payload or parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: "VALIDATION_ERROR"
+            message: "Request validation failed"
+            details:
+              - field: "name"
+                issue: "must not be blank"
+
+    NotFound:
+      description: The requested resource does not exist
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: "RESOURCE_NOT_FOUND"
+            message: "The requested resource was not found"
+
+    Conflict:
+      description: Resource already exists or uniqueness constraint violated
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: "CONFLICT"
+            message: "A resource with this name already exists"
+
+    InternalServerError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: "INTERNAL_ERROR"
+            message: "An unexpected error occurred"
+
+  # ── Security Schemes ─────────────────────────────────────────────────────────
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT Bearer token for API authentication
+security:
+  - BearerAuth: [ ]

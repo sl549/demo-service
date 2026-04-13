@@ -1,0 +1,25 @@
+1 location -> many department
+1 department -> many category
+1 category -> may sub_category
+
+
+sku table
+
+id | uuid | name | location_id | department_id | category_id | subcategory_id |
+
+
+Permiter,Bakery,Bakery Bread,Bagels
+
+
+Select *
+
+
+
+Select sku.*
+From sku
+inner join location as l
+Inner join department as d on l.id = d.location_id
+Inner join category as c on d.id = c.department_id
+Inner Join sub_category as sc on sc.id = c.category_id
+Where l.desc = ? and d.des = ? and c.des = ? and sc.desc = ?
+
