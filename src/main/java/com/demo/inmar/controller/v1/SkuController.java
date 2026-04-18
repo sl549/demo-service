@@ -5,10 +5,15 @@ import com.demo.inmar.models.ListSkuUsingSubCategory200Response;
 import com.demo.inmar.models.ListSkuUsingSubCategoryDetails200Response;
 import com.demo.inmar.models.SkuMetaData;
 import com.demo.inmar.models.dto.SkuDTO;
+import com.demo.inmar.service.SkuEnhancedService;
 import com.demo.inmar.service.SkuService;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -18,9 +23,11 @@ import java.util.List;
 public class SkuController implements SkuApi {
 
     private final SkuService skuService;
+    private final SkuEnhancedService skuEnhancedService;
 
-    public SkuController(SkuService skuService) {
+    public SkuController(SkuService skuService, SkuEnhancedService skuEnhancedService) {
         this.skuService = skuService;
+        this.skuEnhancedService = skuEnhancedService;
     }
 
     @Override
@@ -69,5 +76,25 @@ public class SkuController implements SkuApi {
     @Override
     public ResponseEntity<ListSkuUsingSubCategoryDetails200Response> listSkuUsingSubCategoryUsingMetaDataDetails(String locationId, String departmentId, String categoryId, String subcategoryId) {
         return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
+    }
+
+
+    //GET /api/v1/skus/summary?location=Center&department=Frozen&groupBy=category
+
+    @GetMapping("/api/v1/skus/summary")
+    public ResponseEntity<ListSkuUsingSubCategory200Response> listSkuValuesUsingMetaData(@Parameter(name = "location", in = ParameterIn.QUERY) String location,
+                                                                                         @Parameter(name = "department", in = ParameterIn.QUERY)  String department,
+                                                                                         @Parameter(name = "groupBy", in = ParameterIn.QUERY)  String category) {
+        log.info("listSkuValuesUsingMetaData-INIT: Lies sku vaues");
+        try {
+            ListSkuUsingSubCategory200Response response = skuEnhancedService.listSkuValuesUsingMetaData(location, department, category);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } catch (Exception e) {
+            log.error("Error while processing");
+
+            ListSkuUsingSubCategory200Response errorRsponse = new ListSkuUsingSubCategory200Response();
+            return new ResponseEntity<>(errorRsponse, HttpStatus.BAD_REQUEST);
+        }
+
     }
 }

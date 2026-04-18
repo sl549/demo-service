@@ -111,7 +111,8 @@ FROM (VALUES
           (15, 'SKUDESC15', 'Perimeter', 'Deli and Foodservice', 'Self Service Deli Cold',  'Beverages'),
           (16, 'SKUDESC16', 'Perimeter', 'Floral',              'Bouquets and Cut Flowers', 'Bouquets and Cut Flowers'),
           (17, 'SKUDESC17', 'Perimeter', 'Deli and Foodservice', 'Service Deli',            'All Other'),
-          (18, 'SKUDESC18', 'Center',    'Frozen',              'Frozen Bake',              'Bread or Dough Products Frozen')
+          (18, 'SKUDESC18', 'Center',    'Frozen',              'Frozen Bake',              'Bread or Dough Products Frozen'),
+
      ) AS v(id, name, loc, dept, cat, subcat)
          JOIN inmar.location l      ON l.location_code    = v.loc
          JOIN inmar.department d    ON d.department_code   = v.dept   AND d.l_id  = l.l_id
