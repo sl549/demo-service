@@ -1,0 +1,49 @@
+SKU,NAME,LOCATION,DEPARTMENT,CATEGORY,SUBCATEGORY
+1,SKUDESC1,Perimeter,Bakery,Bakery Bread,Bagels
+2,SKUDESC2,Perimeter,Deli and Foodservice,Self Service Deli Cold,Beverages
+3,SKUDESC3,Perimeter,Floral,Bouquets and Cut Flowers,Bouquets and Cut Flowers
+4,SKUDESC4,Perimeter,Deli and Foodservice,Service Deli,All Other
+5,SKUDESC5,Center,Frozen,Frozen Bake,Bread or Dough Products Frozen
+6,SKUDESC6,Center,Grocery,Crackers,Rice Cakes
+7,SKUDESC7,Center,GM,Audio Video,Audio
+8,SKUDESC8,Center,GM,Audio Video,Video DVD
+9,SKUDESC9,Perimeter,GM,Housewares,Bedding
+10,SKUDESC10,Perimeter,Seafood,Frozen Shellfish,Frozen Shellfish
+11,SKUDESC11,Perimeter,Seafood,Other Seafood,All Other Seafood
+12,SKUDESC12,Perimeter,Seafood,Other Seafood,Prepared Seafood Entrees
+13,SKUDESC13,Perimeter,Seafood,Other Seafood,Seafood Salads
+14,SKUDESC14,Perimeter,Bakery,Bakery Bread,Bagels
+15,SKUDESC15,Perimeter,Deli and Foodservice,Self Service Deli Cold,Beverages
+16,SKUDESC16,Perimeter,Floral,Bouquets and Cut Flowers,Bouquets and Cut Flowers
+17,SKUDESC17,Perimeter,Deli and Foodservice,Service Deli,All Other
+18,SKUDESC18,Center,Frozen,Frozen Bake,Bread or Dough Products Frozen
+19,SKUDESC19,Center,Frozen,Frozen Breakfast,Frozen Breakfast Entrees
+20,SKUDESC20,Center,Frozen,Frozen Breakfast,Frozen Breakfast Sandwich
+21,SKUDESC21,Center,Frozen,Frozen Breakfast,Frozen Egg Substitutes
+22,SKUDESC22,Center,Frozen,Frozen Juice,Frozen Apple Juice
+23,SKUDESC23,Center,Frozen,Frozen Juice,Frozen Fruit Drink Mixers
+24,SKUDESC24,Center,Frozen,Frozen Juice,Frozen Fruit Juice All Other
+25,SKUDESC25,Center,Dairy,Cheese,Cheese Sauce
+26,SKUDESC26,Center,Dairy,Cheese,Specialty Cheese
+27,SKUDESC27,Center,Dairy,Cream or Creamer,Dairy Alternative Creamer
+28,SKUDESC28,Center,Dairy,Cream or Creamer,Whipping Creams
+29,SKUDESC29,Center,Dairy,Refrigerated Baking,Refrigerated Breads
+30,SKUDESC30,Center,Dairy,Refrigerated Baking,Refrigerated Pie Crust
+31,SKUDESC31,Center,GM,Housewares,Candles
+32,SKUDESC32,Center,GM,Housewares,Frames
+33,SKUDESC33,Center,GM,Laundry,Bleach Liquid
+34,SKUDESC34,Center,GM,Laundry,Fabric Softener Sheets
+35,SKUDESC35,Perimeter,Bakery,In Store Bakery,Cakes
+36,SKUDESC36,Perimeter,Bakery,In Store Bakery,Pies
+37,SKUDESC37,Perimeter,Bakery,In Store Bakery,Seasonal
+38,SKUDESC38,Perimeter,Seafood,Other Seafood,Smoked Fish
+39,SKUDESC39,Perimeter,Seafood,Other Seafood,Seafood Breading Sauces Dips
+40,SKUDESC40,Center,Grocery,Spices,Seasoning Dry
+41,SKUDESC41,Center,Grocery,Spices,Salt Substitute
+42,SKUDESC42,Center,Grocery,Baking Ingredients,Food Coloring
+43,SKUDESC43,Center,Grocery,Baking Ingredients,Dry or Canned Milk
+44,SKUDESC44,Perimeter,Floral,Plants,Plants
+45,SKUDESC45,Perimeter,Floral,Gifts,Gifts
+46,SKUDESC46,Center,GM,Audio Video,Video VHS
+47,SKUDESC47,Center,Frozen,Frozen Desserts or Fruit and Toppings,Pies Frozen
+48,SKUDESC48,Center,Dairy,Cultured,Cottage Cheese
